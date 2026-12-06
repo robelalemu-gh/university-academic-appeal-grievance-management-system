@@ -1,0 +1,19 @@
+
+package uaagms.enums;
+
+public enum GrievanceType {
+
+  LECTURER_COMPLAINT,
+
+  ADMINISTRATIVE_SERVICE,
+
+  EXAMINATION_PROCESS,
+
+  DISCRIMINATION,
+
+  UNFAIR_TREATMENT,
+
+  FACILITY_AND_INFRASTRUCTURE,
+
+  OTHER
+}

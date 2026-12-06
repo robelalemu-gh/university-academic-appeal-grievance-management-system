@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | UAAGMS</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fa;
+      color: #202b3c;
+    }
+
+    .sidebar {
+      position: fixed;
+      width: 250px;
+      height: 100vh;
+      background: #101d35;
+      color: white;
+      padding: 28px 18px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #e7b94f;
+      margin-bottom: 45px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #d3dbea;
+      text-decoration: none;
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #263b5d;
+      color: #f1c45c;
+    }
+
+    .main {
+      margin-left: 250px;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      font-size: 26px;
+    }
+
+    .profile {
+      background: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px #0000000d;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #142746, #24446e);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #d5deeb;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000008;
+    }
+
+    .card h3 {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #172b4d;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .action {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e5eaf1;
+    }
+
+    .action h3 {
+      margin-bottom: 10px;
+    }
+
+    .action p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      background: #d5a83f;
+      color: #14233e;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #edc45f;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 190px;
+      }
+
+      .main {
+        margin-left: 190px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 18px;
+      }
+
+      .cards,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">UAAGMS</div>
+
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="#">My Profile</a>
+    <a href="#">Submit Appeal</a>
+    <a href="#">Submit Grievance</a>
+    <a href="#">My Applications</a>
+    <a href="#">Notifications</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h1>Student Dashboard</h1>
+      <div class="profile">
+        <strong id="studentName">Loading...</strong>
+        <div id="studentEmail">Loading...</div>
+        <div id="studentId"></div>
+        <div id="studentRole"></div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h2>Welcome to UAAGMS!</h2>
+      <p>
+        University Academic Appeal & Grievance
+        Management System
+      </p>
+      <p style="margin-top: 12px;">
+        Manage your academic appeals and grievances
+        through one platform.
+      </p>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <h3>Total Applications</h3>
+        <div class="number">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Pending Applications</h3>
+        <div class="number">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Resolved Applications</h3>
+        <div class="number">0</div>
+      </div>
+
+    </section>
+
+    <h2 style="margin-bottom: 18px;">Quick Actions</h2>
+
+    <section class="actions">
+
+      <div class="action">
+        <h3>Academic Appeal</h3>
+        <p>
+          Submit an appeal concerning examination
+          results, grading decisions or other
+          academic assessment issues.
+        </p>
+        <a href="#" class="btn">Submit Appeal</a>
+      </div>
+
+      <div class="action">
+        <h3>Submit Grievance</h3>
+        <p>
+          Report an academic or administrative
+          concern through the university's
+          grievance management process.
+        </p>
+        <a href="#" class="btn">Submit Grievance</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    async function loadStudentProfile() {
+      try {
+        const response = await fetch("/api/student/me");
+
+        if (!response.ok) {
+          throw new Error("Unable to load student profile");
+        }
+
+        const student = await response.json();
+
+        document.getElementById("studentName").textContent =
+          student.fullName;
+
+        document.getElementById("studentEmail").textContent =
+          student.email;
+        document.getElementById("studentId").textContent =
+          "Student ID: " + student.studentId;
+
+        document.getElementById("studentRole").textContent =
+          "Role: " + student.role;
+
+      } catch (error) {
+        console.error(error);
+        document.getElementById("studentName").textContent =
+          "Profile unavailable";
+        document.getElementById("studentEmail").textContent =
+          "Please sign in again";
+      }
+    }
+
+    loadStudentProfile();
+  </script>
+
+</body>
+
+</html>

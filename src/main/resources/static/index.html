@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UAAGMS | Academic Appeals & Grievances</title>
+
+  <style>
+    :root {
+      --navy: #102747;
+      --navy-light: #183a63;
+      --gold: #d5a744;
+      --gold-light: #f4e5bd;
+      --white: #ffffff;
+      --background: #f5f7fb;
+      --text: #26364a;
+      --muted: #68778b;
+      --border: #e5eaf1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .brand-name strong {
+      display: block;
+      color: var(--navy);
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-login {
+      background: var(--navy);
+      color: white !important;
+      padding: 11px 22px;
+      border-radius: 7px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, #274c77 0, transparent 35%),
+        linear-gradient(120deg, #102747, #173b65);
+      color: white;
+      padding: 100px 0 110px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 229, 189, .4);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      max-width: 750px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #d2ddeb;
+      font-size: 17px;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: #e6bd68;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid #9eb1c9;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    /* INTRO STRIP */
+
+    .intro-strip {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 25px 0;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .intro-items div {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .intro-items span {
+      color: var(--gold);
+      margin-right: 7px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading small {
+      color: #a57a25;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 34px;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--background);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(16, 39, 71, .08);
+    }
+
+    .service-icon {
+      width: 53px;
+      height: 53px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-light);
+      border-radius: 12px;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* PROCESS */
+
+    .process {
+      background: white;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      padding: 25px 20px;
+      border-left: 3px solid var(--gold);
+      background: #f8f9fc;
+      border-radius: 5px;
+    }
+
+    .step-number {
+      color: #b88932;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .process-card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 10px 0;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #cbd7e6;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1c32;
+      color: #c5d0de;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        padding: 13px 0;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .nav-login {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .intro-items {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .service-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .cta h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container navbar">
+
+      <a href="#" class="brand">
+        <div class="brand-logo">UA</div>
+        <div class="brand-name">
+          <strong>UAAGMS</strong>
+          <span>Academic Resolution Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#about">About</a>
+        <a href="/login" class="nav-login">Sign In</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <div class="eyebrow">
+          FAIRNESS · TRANSPARENCY · ACCOUNTABILITY
+        </div>
+
+        <h1>
+          Your academic concerns deserve
+          <span>a fair hearing.</span>
+        </h1>
+
+        <p>
+          University Academic Appeal & Grievance Management
+          System provides a centralized digital platform
+          for submitting, reviewing, and tracking academic
+          appeals and student grievances.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/login" class="btn btn-gold">
+            Access Your Account →
+          </a>
+
+          <a href="#process" class="btn btn-outline">
+            Explore the Process
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTRO STRIP -->
+    <div class="intro-strip">
+      <div class="container intro-items">
+        <div><span>✓</span> Transparent Process</div>
+        <div><span>✓</span> Organized Case Management</div>
+        <div><span>✓</span> Trackable Decisions</div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>Our Services</small>
+          <h2>One Platform. Two Essential Services.</h2>
+          <p>
+            A structured way to address academic concerns
+            and support fair institutional decision-making.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-icon">📄</div>
+            <h3>Academic Appeals</h3>
+            <p>
+              Submit an appeal regarding academic decisions,
+              request a formal review, and follow the progress
+              of your case.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚖️</div>
+            <h3>Student Grievances</h3>
+            <p>
+              Report academic concerns through an organized
+              process designed to support review and resolution.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔎</div>
+            <h3>Case Tracking</h3>
+            <p>
+              Follow submitted cases, review status updates,
+              and view decisions through your account.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>Simple Workflow</small>
+          <h2>How the Process Works</h2>
+          <p>
+            A clear sequence from submission to final decision.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="step-number">STEP 01</div>
+            <h3>Submit</h3>
+            <p>
+              The student submits an appeal or grievance
+              with the necessary information and documents.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="step-number">STEP 02</div>
+            <h3>Review</h3>
+            <p>
+              The responsible academic office reviews
+              the submitted case.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="step-number">STEP 03</div>
+            <h3>Decision</h3>
+            <p>
+              The authorized body evaluates the case
+              and records its decision.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="step-number">STEP 04</div>
+            <h3>Notification</h3>
+            <p>
+              The student receives an update about
+              the case outcome and status.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="services" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <small>About UAAGMS</small>
+          <h2>Building a More Transparent Academic Process</h2>
+          <p>
+            UAAGMS aims to improve how universities receive,
+            manage, review, and resolve academic appeals
+            and grievances through a centralized digital system.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to access the platform?</h2>
+        <p>
+          Sign in to access your account and the services
+          available to your university role.
+        </p>
+
+        <a href="/login" class="btn btn-gold">
+          Sign In to UAAGMS →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong>UAAGMS</strong> |
+        University Academic Appeal & Grievance Management System
+      </div>
+
+      <div>
+        © 2026 UAAGMS. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

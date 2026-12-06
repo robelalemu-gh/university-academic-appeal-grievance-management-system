@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Grievances | UAAGMS</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #1e293b;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #101d35;
+      color: white;
+      padding: 30px 18px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #e8bd68;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #d5dbea;
+      text-decoration: none;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #263957;
+      color: #f0c879;
+    }
+
+    .main {
+      flex: 1;
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-size: 27px;
+      color: #142440;
+    }
+
+    .topbar p {
+      color: #64748b;
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .refresh-btn {
+      background: #142440;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: #263957;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .summary-card p {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .summary-card h2 {
+      font-size: 28px;
+      color: #142440;
+    }
+
+    .content-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .content-card h2 {
+      font-size: 19px;
+      margin-bottom: 20px;
+      color: #142440;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 8px;
+      background: #eef2f8;
+      color: #475569;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th,
+    td {
+      padding: 15px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e8edf4;
+      font-size: 13px;
+    }
+
+    th {
+      color: #64748b;
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    td {
+      color: #334155;
+    }
+
+    .reference {
+      font-weight: bold;
+      color: #142440;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status.resolved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status.rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status.review {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: #64748b;
+    }
+
+    .submit-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 11px 17px;
+      background: #142440;
+      color: white;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 800px) {
+      .sidebar {
+        width: 190px;
+      }
+
+      .main {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .brand {
+        margin-bottom: 15px;
+      }
+
+      .sidebar a {
+        display: inline-block;
+        margin: 3px;
+        padding: 9px;
+      }
+
+      .main {
+        padding: 18px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">UAAGMS</div>
+
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/submit-appeal.html">Submit Appeal</a>
+      <a href="/submit-grievance.html">Submit Grievance</a>
+      <a href="/my-grievances.html" class="active">My Grievances</a>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <div>
+          <h1>My Grievances</h1>
+          <p>Track the grievances you have submitted to the university.</p>
+        </div>
+
+        <button class="refresh-btn" onclick="loadGrievances()">
+          Refresh
+        </button>
+      </div>
+
+      <section class="summary">
+
+        <div class="summary-card">
+          <p>Total Grievances</p>
+          <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+          <p>Under Review</p>
+          <h2 id="reviewCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+          <p>Resolved</p>
+          <h2 id="resolvedCount">0</h2>
+        </div>
+
+      </section>
+
+      <section class="content-card">
+
+        <h2>Grievance History</h2>
+
+        <div id="message" class="message">
+          Loading your grievances...
+        </div>
+
+        <div class="table-wrapper">
+          <table id="grievanceTable" hidden>
+            <thead>
+              <tr>
+                <th>Reference Number</th>
+                <th>Category</th>
+                <th>Subject</th>
+                <th>Submission Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="grievanceBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty" hidden>
+          <h3>No grievances submitted yet.</h3>
+          <p>Your submitted grievances will appear here.</p>
+
+          <a href="/submit-grievance.html" class="submit-link">
+            Submit a Grievance
+          </a>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    async function loadGrievances() {
+      const message = document.getElementById("message");
+      const table = document.getElementById("grievanceTable");
+      const emptyState = document.getElementById("emptyState");
+      const body = document.getElementById("grievanceBody");
+
+      message.hidden = false;
+      message.className = "message";
+      message.textContent = "Loading your grievances...";
+
+      table.hidden = true;
+      emptyState.hidden = true;
+      body.innerHTML = "";
+
+      try {
+        const response = await fetch("/api/grievances/mine");
+
+        if (!response.ok) {
+          throw new Error(
+            "Unable to load grievances. HTTP status: " + response.status
+          );
+        }
+
+        const grievances = await response.json();
+
+        if (!Array.isArray(grievances)) {
+          throw new Error("Unexpected response from the server.");
+        }
+
+        document.getElementById("totalCount").textContent =
+          grievances.length;
+
+        document.getElementById("reviewCount").textContent =
+          grievances.filter(g =>
+            g.status === "UNDER_REVIEW" ||
+            g.status === "NEEDS_INFORMATION"
+          ).length;
+
+        document.getElementById("resolvedCount").textContent =
+          grievances.filter(g => g.status === "RESOLVED").length;
+
+        message.hidden = true;
+
+        if (grievances.length === 0) {
+          emptyState.hidden = false;
+          return;
+        }
+
+        grievances.forEach(grievance => {
+          const row = document.createElement("tr");
+
+          const reference = document.createElement("td");
+          reference.className = "reference";
+          reference.textContent = grievance.referenceNumber;
+
+          const category = document.createElement("td");
+          category.textContent = formatCategory(grievance.grievanceType);
+
+          const subject = document.createElement("td");
+          subject.textContent = grievance.subject;
+
+          const date = document.createElement("td");
+          date.textContent = formatDate(grievance.submittedAt);
+
+          const statusCell = document.createElement("td");
+          const status = document.createElement("span");
+          status.className = "status " + getStatusClass(grievance.status);
+          status.textContent = formatStatus(grievance.status);
+
+          statusCell.appendChild(status);
+
+          row.append(
+            reference,
+            category,
+            subject,
+            date,
+            statusCell
+          );
+
+          body.appendChild(row);
+        });
+
+        table.hidden = false;
+
+      } catch (error) {
+        message.hidden = false;
+        message.className = "message error";
+        message.textContent = error.message;
+      }
+    }
+
+    function formatCategory(value) {
+      return value
+        .replaceAll("_", " ")
+        .toLowerCase()
+        .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function formatStatus(value) {
+      return value
+        .replaceAll("_", " ")
+        .toLowerCase()
+        .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function getStatusClass(status) {
+      if (status === "RESOLVED") return "resolved";
+
+      if (status === "REJECTED" || status === "CLOSED") {
+        return "rejected";
+      }
+
+      if (status === "UNDER_REVIEW" ||
+        status === "NEEDS_INFORMATION") {
+        return "review";
+      }
+
+      return "";
+    }
+
+    function formatDate(value) {
+      if (!value) return "Not available";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Not available";
+      }
+
+      return date.toLocaleString();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadGrievances);
+  </script>
+
+</body>
+
+</html>
